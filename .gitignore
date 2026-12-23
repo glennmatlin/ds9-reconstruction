@@ -1,0 +1,9 @@
+/.local-tools/
+/.claude/settings.local.json
+/.claude/worktrees/
+/.scratch/
+/private/
+/references/
+*.blend[0-9]*
+.DS_Store
+__pycache__/
