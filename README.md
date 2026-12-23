@@ -1,6 +1,6 @@
 # Deep Space Nine and the Danube-class runabout
 
-**[Download the station, runabout and both offline viewers](https://github.com/glennmatlin/ds9-reconstruction/archive/HEAD.zip)**
+**[Download both models and offline viewers (ZIP, 106 MB)](https://github.com/glennmatlin/ds9-reconstruction/archive/e76603d539becd93e5d2e4c852db9286ec62dd67.zip)**
 
 Unzip the download and double-click **Explore.html**. You can orbit the station, walk the Promenade, take the pilot seat and fly a runabout. I tested both viewers offline in Chrome. They use WebGL 2 and run directly from the extracted folder.
 
