@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050a13">
+<title>Deep Space Nine · Station 118 and Runabout 09</title>
+<style>/*CSS*/</style>
+</head>
+<body>
+<canvas id="viewport" tabindex="0" aria-label="Deep Space Nine, interactive 3D station. Drag to orbit, scroll to zoom, double click to inspect. Press F for flight, H for help."></canvas>
+<div id="notice" role="status">Building station geometry…</div>
+<div id="instruments">
+<header>
+  <div class="mast">
+    <svg viewBox="-32 -32 64 64" aria-hidden="true" width="54" height="54" fill="none" stroke="currentColor">
+      <circle r="25" stroke-width="2"/><circle r="11" stroke-width="2"/><circle r="4" fill="currentColor"/>
+      <path id="arm" d="M-1 -3 L-1.7 -12 Q-1.8 -22 -6 -24 L0 -30 L6 -24 Q1.8 -22 1.7 -12 L1 -3Z" fill="currentColor"/>
+      <use href="#arm" transform="rotate(120)"/><use href="#arm" transform="rotate(240)"/>
+    </svg>
+    <div><h1>Deep Space Nine</h1><button class="sub" id="stationIndex" aria-haspopup="dialog" title="Open station directory (V)">Station directory ▾</button></div>
+  </div>
+  <nav id="modes" aria-label="Camera mode">
+    <button id="orbit" aria-pressed="true" title="Orbit (O)">Orbit</button>
+    <button id="walk" aria-pressed="false" title="Walk the Promenade (P)">Walk</button>
+    <button id="fly" aria-pressed="false" title="Free flight (F)">Free flight</button>
+    <button id="board" title="Enter the launch bay">Runabout 09</button>
+    <button id="tour" aria-pressed="false" title="Walk the station and launch a runabout (J)">Full visit</button>
+  </nav>
+  <nav id="pilotModes" aria-label="Runabout view" hidden>
+    <button id="cockpit" title="Pilot view (V)" aria-pressed="true">Cockpit</button>
+    <button id="chase" title="Exterior chase view (V)" aria-pressed="false">Chase</button>
+    <button id="bayView" title="Watch this bay during launch and landing (U)" aria-pressed="false" hidden>Window</button>
+    <button id="pilotStop" hidden>Take control</button>
+  </nav>
+  <div class="tools">
+    <button id="scale" title="Dimensions (M)" aria-label="Dimensions" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 7H22V17H2Z M6 7V12 M10 7V10 M14 7V12 M18 7V10"/></svg></button>
+    <button id="guide" title="Controls (H)" aria-label="Controls" aria-haspopup="dialog">?</button>
+    <button id="full" title="Full screen" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M3 9V3H9 M15 3H21V9 M21 15V21H15 M9 21H3V15"/></svg></button>
+  </div>
+</header>
+<!-- Optional measurement instrument, separate from the camera controls. -->
+<aside id="ruler" aria-label="Model measurements" hidden>
+  <h2>Working dimensions</h2>
+  <dl><dt>Diameter envelope</dt><dd>1,451.82 m</dd><dt>Pylon span</dt><dd>969.26 m</dd><dt>Habitat ring</dt><dd>579.12 m</dd><dt>Upper core</dt><dd>285.90 m</dd><dt>Lower core</dt><dd>184.46 m</dd><dt>Reactor dish</dt><dd>156.00 m</dd><dt>Tip to cone</dt><dd>368.80 m</dd></dl>
+  <p>I measured from the Ops antenna tip to the cone. The manual gives the maximum lower core width. I estimated the dish width from the miniature and drawings.</p>
+  <button id="measure">Measure two points</button><p id="reading" aria-live="polite"></p>
+</aside>
+<aside id="deckChart" aria-label="Current deck map" hidden>
+  <div class="dialog-head"><h2 id="deckName">Promenade</h2><button id="survey" aria-haspopup="dialog">Measure</button><button id="closeMap" aria-label="Close map">Close</button></div>
+  <canvas id="floorMap" width="740" height="360" aria-label="Plan showing reachable floors and current heading"></canvas>
+</aside>
+<span id="crosshair" aria-hidden="true" hidden></span>
+<div class="movement">
+<nav id="thrust" aria-label="Touch movement" hidden>
+  <button data-key="KeyW" aria-label="Move forward">Forward</button><button data-key="KeyS" aria-label="Move back">Back</button>
+  <button data-key="Space" data-runabout hidden>Up</button><button data-key="KeyQ" data-runabout hidden>Down</button>
+</nav>
+<nav id="interact" aria-label="Nearby controls" hidden>
+  <button id="action" hidden>Call turbolift</button>
+  <button id="alternate" hidden>Ride to Ops</button>
+  <button id="third" hidden>Ride to Core</button>
+  <button id="fourth" aria-keyshortcuts="Q" hidden>Fourth lift destination</button>
+  <button id="chooseDeck" aria-keyshortcuts="U" aria-haspopup="dialog" hidden>Choose a deck [U]</button>
+</nav>
+</div>
+<footer>
+  <div class="status"><button id="detail" title="Next hull view (0). Shift-click for the previous view.">Inspect hull ›</button><button id="showPass" aria-haspopup="dialog" title="Replay either camera move and fly from any frame">Film views</button><nav id="areas" aria-label="Walking destinations" hidden>
+    <button data-area="0" aria-pressed="true">Core</button><button data-area="3" aria-pressed="false">Shops</button><button data-area="5" aria-pressed="false">Command</button><button data-area="1" aria-pressed="false">Rings</button><button data-area="4" aria-pressed="false">Pylons</button><button data-area="2" aria-pressed="false">Runabout</button>
+  </nav><span id="hint">Drag to orbit · Scroll to zoom · Double-click to inspect</span><span id="range">Range</span></div>
+  <nav id="views" aria-label="Station viewpoints">
+    <button data-view="0" aria-pressed="true">Overview</button>
+    <button data-view="1">Ops</button>
+    <button data-view="2">Windows</button>
+    <button data-view="3">Landing pad</button>
+    <button data-view="4">Docking ring</button>
+    <button data-view="5">Pylon</button>
+    <button data-view="6">Reactor</button>
+    <button data-view="7">Plan</button>
+    <button data-view="8">Elevation</button>
+  </nav>
+  <nav id="locations" aria-label="Walk starting points" hidden>
+    <button data-stop="0">Airlock</button>
+    <button data-stop="1">Promenade</button>
+    <button data-stop="2">Quark’s</button>
+    <button data-stop="3">Lift A</button>
+    <button data-stop="4">Gallery</button>
+    <button data-stop="26">Balcony</button>
+    <button data-stop="25">Holosuite</button>
+    <button data-stop="5">Windows</button>
+    <button data-stop="6">Ops</button>
+    <button data-stop="7">Office</button>
+    <button data-stop="8">Infirmary</button>
+    <button data-stop="9">Security</button>
+    <button data-stop="24">Holding</button>
+    <button data-stop="10">Temple</button>
+    <button data-stop="11">Replimat</button>
+    <button data-stop="27">School</button>
+    <button data-stop="29">Arc 2</button>
+    <button data-stop="31">Garden</button>
+    <button data-stop="32">Hall</button>
+    <button data-stop="34">Lookout</button>
+    <button data-stop="30">Arc 3</button>
+    <button data-stop="33">Exchange</button>
+    <button data-stop="35">Bay view</button>
+    <button data-stop="28">Garak’s</button>
+    <button data-stop="12">Ring lift</button>
+    <button data-stop="13">Crossover</button>
+    <button data-stop="14">Habitat</button>
+    <button data-stop="17" data-directory-only hidden>Circular hall</button>
+    <button id="openIndex" aria-haspopup="dialog" hidden>Directory</button>
+    <button data-stop="15">Quarters</button>
+    <button data-stop="16">Viewports</button>
+    <button data-stop="18">Lounge</button>
+    <button data-stop="19">Docking lock</button>
+    <button data-stop="20">Launch bay</button>
+    <button data-stop="21">Boarding</button>
+    <button data-stop="22">Helm A</button>
+    <button data-stop="433">Helm B</button>
+    <button data-stop="446">Helm D</button>
+    <button data-stop="23">Aft cabin</button>
+    <button data-stop="429">Workshop</button>
+    <button data-stop="430">Mezzanine</button>
+    <button data-stop="431">Gallery</button>
+    <button data-stop="45">Lift B</button><button data-stop="46">Upper Core Level 13</button>
+    <button data-stop="47">Wardroom</button><button data-stop="48">Five windows</button>
+    <button data-stop="36">Lift 7</button><button data-stop="37">Upper 3</button><button data-stop="38">Lower 3</button>
+    <button data-stop="39">Lift 8</button><button data-stop="40">Upper 2</button><button data-stop="41">Lower 2</button>
+    <button data-stop="42">Lift 9</button><button data-stop="43">Upper 1</button><button data-stop="44">Lower 1</button>
+  </nav>
+</footer>
+</div>
+<button id="restore" hidden>Show controls</button>
+<dialog id="directory" aria-labelledby="directory-title">
+  <div class="dialog-head"><h2 id="directory-title">Station directory</h2><button data-close aria-label="Close directory">Close</button></div>
+  <div class="directory-body">
+    <aside>
+      <div class="station-index"><canvas width="640" height="640" aria-label="Location on the transfer deck"></canvas><i></i></div>
+      <strong></strong><output></output>
+      <button data-family>Tour family quarters</button>
+    </aside>
+    <div class="directory-list">
+      <input type="search" aria-label="Find a starting point" placeholder="Find a place or room 12-003" autocomplete="off" spellcheck="false">
+      <section aria-label="Choose a starting point"></section>
+      <small hidden>Try a room, Upper 3, a bay letter or a lock bearing.</small>
+    </div>
+  </div>
+</dialog>
+<dialog id="passPanel" aria-label="Exterior film cameras">
+  <div class="passTop">
+    <select id="passTrack" aria-label="Camera path">
+      <option value="pylon">Pylon pass</option><option value="transit">Blue transit</option>
+    </select>
+    <div role="group" aria-label="Frame shape"><button id="passClassic" aria-pressed="true">4:3</button><button id="passWide" aria-pressed="false">16:9</button></div>
+    <button id="passClose" title="Return to the previous view (Esc)">Close</button>
+  </div>
+  <div class="passTrack">
+    <button id="passPlay" autofocus>Play</button>
+    <input id="passSeek" type="range" aria-label="Pylon pass frame" min="1" max="180" step="1" value="1">
+    <output id="passCounter" for="passSeek" aria-live="off">001 / 180</output>
+    <button id="passFly" title="Continue in free flight from this frame (F)">Fly from here ↗</button>
+  </div>
+</dialog>
+<dialog id="controls" aria-labelledby="help-title">
+  <div class="dialog-head"><h2 id="help-title">Explorer controls</h2><button id="close" aria-label="Close controls">Close</button></div>
+  <div class="tour-options"><button id="visit">Full visit</button><button id="street">Promenade circuit</button><button id="loop">Quark’s loop</button><button id="flightTour">Runabout tour</button><button id="controlRoute">Docking control</button><button id="lifeboatRoute">Habitat lifeboats</button><button id="asrvRoute">Starfleet pods</button><button id="processingRoute">Ore processing</button><button id="trunkRoute">Under the stores</button><button id="bypassRoute">Level 24 bypass</button><button id="accessRoute">Ops tunnel</button><button id="portRoute">Docking Port Four</button><button id="arrivalRoute">Arrival lift</button><button id="clinicRoute">Infirmary tour</button><button id="shopFloor">Bay B workshop</button><button id="pylonTour">Pylon transfer</button><button id="bladeTour">Pylon decks</button><button id="columnTour">Lower Core</button><button id="wardTour">Wardroom</button><button id="holdTour">Cargo Bay Four</button><button id="oreTour">Ore processing</button><button id="housingTour">Habitat Ring</button><button id="flatTour">Habitat homes</button><button id="midTour">Mid-Core and recovery</button><button id="commandTour">Ops stairs and Lift C</button><button id="marketTour">Upper Promenade</button><button id="shopsTour">Promenade shops</button><button id="publicTour">Public transporters</button><button id="reservoirTour">Reservoirs and air</button><button id="supplyTour">Water and food stores</button><button id="deliveryTour">Freight to gift shop</button><button id="padTour">Docking transporters</button><button id="engineeringTour">Engineering</button><button id="utilityTour">Utilities</button><button id="fromHelp">Station directory</button></div>
+  <p>Outside, select Film views and choose Pylon pass or Blue transit to follow the Blender camera. The explorer shows the station geometry. The comet and cloud effects are in the rendered film. Use the slider or the arrow keys to choose a frame. Press F or select Fly from here to keep exploring from that exact position. Escape returns to your previous view.</p>
+  <p>Choose Shops to visit the school or Garak’s, or look up any open shop in the directory. The Promenade circuit goes through both rooms and all three arcs, then passes the Replimat and Quark’s on the way back to the arrival airlock. The street layout beyond the original set is a reconstruction.</p>
+  <p>Walk between the two airlocks or take either spiral stair to Quark’s balcony. Its upper doorway leads to the holosuite and the sloping passage beside Lift A. Lift A serves the Promenade, gallery and Ops. Lift B serves the Promenade, Ops and the wardroom on Upper Core Level 13. Press T in Lift B from the Promenade or Ops for the wardroom. Follow the passage to the cross hall. Both doors lead inside. Click a turquoise panel or press E, walk in and pick a destination. Use S to back out. The center stairs in Ops lead to the office. F takes you outside and P brings you back. The infirmary and security doors open as you approach. Take the side door in Security to reach the control desk and holding area. Enter the circular temple portal or the Replimat arch on foot. Other storefronts are closed.</p>
+  <p>Walk through the second airlock by Security to reach the ring lift. Call it with E and step in. The three illuminated destinations have keyboard shortcuts. The track connects the Promenade, core, Habitat and Docking. The corridor follows the same crossover on foot. The Habitat branch curves past crew quarters. The pressure door at the berth stays sealed.</p>
+  <p>Six Habitat lifts stop on Levels 11 to 15. E takes you to the next floor in the circuit. T, Y and Q select the other three. Open the directory with V and type a room number such as 12-003 to start at its doorway. Use the map to check nearby addresses. Inner galleries branch off the circular corridor and face back toward the core.</p>
+  <p>On the core ring, the two service lifts face inward. Lift 4 stops at Computers, Laboratories and Generator. Lift 5 serves Workshops, Tank hall and Circulation. Press E to call a car and walk through the doors. E inside the car advances through the stops and back to the core ring. Use T or Y for a different floor.</p>
+  <p>The three pylon lifts face the shops on the inside of the Promenade. Call a car, walk in and press E for the upper berth or T for the lower one. Ride from the upper to the lower berth with T. E at either tip returns to the Promenade. The inner pressure gate opens automatically. The outer lock stays sealed. Use F to inspect the tip from outside and P to come back.</p>
+  <p>The Core, Shops, Command, Rings, Pylons and Runabout tabs change the list of starting views. Choosing a view moves you there. Deck heights, furnished interiors and connections between plans are reconstructed.</p>
+  <p>From the launch bay, cross the boarding bridge. Turn left inside the ship and select the left pilot seat. Launch for manual control or choose Fly circuit for a guided orbit. The docking command follows your route home. Once parked, stand up and walk back into Habitat.</p>
+  <dl class="keys">
+    <dt>V</dt><dd>Choose a starting point in the station directory while on foot or outside</dd>
+    <dt>Shift + E</dt><dd>Tour Engineering from the core ring while on foot</dd>
+    <dt>Shift + O</dt><dd>Descend from Ops to Quark’s via the stairs and Lift C</dd>
+    <dt>Shift + 1</dt><dd>Walk from the west airlock to the Core circuit and back by the arrival lift</dd>
+    <dt>Shift + 8</dt><dd>Walk down to a six-seat Habitat lifeboat and back.</dd>
+    <dt>Shift + 0</dt><dd>Ride the deck lift to Level 41 and walk to the docking control windows.</dd>
+    <dt>Shift + 9</dt><dd>Board a Starfleet escape pod. Select a Core or Docking lifeboat entrance in V to choose a different bank.</dd>
+    <dt>Shift + 7</dt><dd>Ride from Upper Pylon 3 to the separator gallery and the manual sorting tables.</dd>
+    <dt>Shift + 6</dt><dd>Crawl under the stores. Press M for a route back or E to follow it to the nearest hatch.</dd>
+    <dt>Shift + 5</dt><dd>Duck through the Ops tunnel and return beside the transporter</dd>
+    <dt>Shift + 4</dt><dd>Enter air chemistry through the bypass. You crouch automatically at low hatches.</dd>
+    <dt>Shift + 3</dt><dd>Cross Bridge One to the second door in Cargo Bay Four and walk both lock chambers</dd>
+    <dt>Shift + 2</dt><dd>Visit surgery, intensive care and the research lab behind the Infirmary</dd>
+    <dt>Shift + M</dt><dd>Board the runabout in Bay B, then visit the module shop and upper gallery</dd>
+    <dt>Shift + Q</dt><dd>Walk through two homes on opposite sides of a Habitat crossway</dd>
+    <dt>E at a window</dt><dd>Shade or clear that residential pane. Try Window control in the directory.</dd>
+    <dt>Shift + C</dt><dd>Visit all three public transporters from the Replimat</dd>
+    <dt>Shift + Y</dt><dd>Descend through the Lower Core from Engineering to Circulation</dd>
+    <dt>Shift + T</dt><dd>Walk the working decks of Upper Pylon 3</dd>
+    <dt>U</dt><dd>Choose a level in a Lower Core or pylon lift. At the pylons, button 42 returns to the terminal.</dd>
+    <dt>Shift + R</dt><dd>Inspect the water galleries, computer support rooms and air tanks</dd>
+    <dt>Shift + K</dt><dd>Ride the supply lift to the water and food stores</dd>
+    <dt>Shift + L</dt><dd>Follow a freight delivery to the Promenade gift shop</dd>
+    <dt>Shift + P</dt><dd>Visit two cargo transporters and an auxiliary docking lock</dd>
+    <dt>Shift + B</dt><dd>Walk through the open shops on the lower street</dd>
+    <dt>Shift + X</dt><dd>Visit the holosuites and Garden court across all three public levels</dd>
+    <dt>Shift + N</dt><dd>Walk from the crossover to a recovery ward and a transient suite</dd>
+    <dt>Shift + H</dt><dd>Ride the five Habitat levels and visit both banks of quarters</dd>
+    <dt>Shift + U</dt><dd>Visit the workshops, tank hall and air circulation</dd>
+    <dt>Shift + Z</dt><dd>Walk around the ore chute and up to the service gallery</dd>
+    <dt>Shift + I</dt><dd>Climb the freight gallery in Cargo Bay Four</dd>
+    <dt>Shift + V</dt><dd>Walk through the family quarters on the Habitat Ring</dd>
+    <dt>Shift + J</dt><dd>Ride from Ops to the wardroom and return to the Promenade</dd>
+    <dt>I</dt><dd>Ride Lift 7 to both tips of Pylon 3 and return to the Promenade</dd>
+    <dt>Z</dt><dd>Walk the Promenade circuit and stop at the school and tailor’s shop</dd>
+    <dt>X</dt><dd>Follow the upper gallery through the holosuite and both bar stairs</dd>
+    <dt>J</dt><dd>Tour from the arrival airlock through the station, fly a circuit and disembark</dd>
+    <dt>K</dt><dd>Start beside the pilot seat</dd>
+    <dt>E at helm</dt><dd>Sit, launch or return to the bay</dd>
+    <dt>T / Y seated</dt><dd>Stand up / fly a guided circuit</dd>
+    <dt>V</dt><dd>Switch cockpit and chase cameras</dd>
+    <dt>U</dt><dd>Watch Bay A from the Exchange window. In B or D, the gallery view cuts to a fixed exterior view as the lift rises. The flight camera resumes in open space.</dd>
+    <dt>Space / Q</dt><dd>Rise / descend in the runabout</dd>
+    <dt>Drag / scroll</dt><dd>Orbit or look around / zoom</dd>
+    <dt>Double-click</dt><dd>Focus on a surface in orbit</dd>
+    <dt>G</dt><dd>Tour the selected area or take over here</dd>
+    <dt>Shift + G</dt><dd>Ride to Docking and Habitat and walk to the runabout</dd>
+    <dt>O / P / F</dt><dd>Orbit / walk / free flight</dd>
+    <dt>E / T / Y</dt><dd>Use stairs or select a lift destination</dd>
+    <dt>Q in a lift</dt><dd>Select the fourth destination when offered</dd>
+    <dt>W A S D</dt><dd>Forward, left, back, right</dd>
+    <dt>Q / E</dt><dd>Descend / ascend in free flight</dd>
+    <dt>Shift / Space</dt><dd>Boost / precision flight</dd>
+    <dt>L / Esc</dt><dd>Mouse look / release. If capture is unavailable, move off center to turn.</dd>
+    <dt>Arrow keys</dt><dd>Turn and tilt</dd>
+    <dt>1 to 9, 0</dt><dd>Viewpoints in order. Outside, 0 cycles through the hull details. Inside, 0 selects Security.</dd>
+    <dt>N</dt><dd>Show the other walking destinations</dd>
+    <dt>[ / ]</dt><dd>Previous or next hull detail outside. Temple entrance or Replimat inside.</dd>
+    <dt>M</dt><dd>Deck map and plan measurements inside / hull ruler outside</dd>
+    <dt>B</dt><dd>Replay assembly stages</dd>
+    <dt>C / H</dt><dd>Hide controls / help</dd>
+    <dt>R</dt><dd>Reset to overview</dd>
+  </dl>
+  <button id="assembly">Replay assembly</button>
+</dialog>
+<dialog id="deckRuler" aria-labelledby="plan-title">
+  <div class="dialog-head"><h2 id="plan-title">Deck plan</h2><button data-close aria-label="Return to live map">Done</button></div>
+  <canvas aria-label="Paused floor plan. Select two points to measure."></canvas>
+  <div class="dialog-head"><output aria-live="polite"></output><button data-clear>Clear</button></div>
+</dialog>
+<noscript>Turn on JavaScript to explore the station.</noscript>
+<script>/*APP*/</script>
+</body></html>

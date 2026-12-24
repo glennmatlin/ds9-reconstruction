@@ -1,0 +1,27 @@
+{
+  "count": 20,
+  "step": 18,
+  "groove": 0.235,
+  "bevel": 0.13,
+  "depth": 0.19,
+  "profile": [
+    [33.16,59.15,0,"Oxidized metal"],
+    [33.16,63.92,0,"Oxidized metal"],
+    [33.25,64.26,0,"Titanium"],
+    [33.55,64.52,0,"Titanium"],
+    [34.92,64.56,0,"Titanium"],
+    [35.08,64.57,0.7,"Titanium"],
+    [35.32,64.62,1,"Titanium"],
+    [44.85,65.50,1,"Titanium"],
+    [45.56,65.61,0.85,"Titanium"],
+    [45.84,65.78,0,"Titanium"],
+    [46.23,66.15,0,"Titanium"],
+    [50.52,70.85,0,"Titanium"],
+    [50.52,70.19,0,"Oxidized metal"],
+    [46.91,65.25,0,"Oxidized metal"],
+    [45.45,64.45,0,"Oxidized metal"],
+    [35.36,63.30,0,"Oxidized metal"],
+    [34.21,62.71,0,"Oxidized metal"],
+    [34.21,59.15,0,"Oxidized metal"]
+  ]
+}

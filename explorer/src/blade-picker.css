@@ -1,0 +1,95 @@
+#bladePicker {
+  box-sizing: border-box;
+  width: min(472px, calc(100% - 16px));
+  max-width: none;
+  max-height: calc(100vh - 16px);
+  max-height: calc(100dvh - 16px);
+  margin: auto;
+  padding: clamp(9px, 2.6vw, 16px);
+  border: 1px solid var(--line);
+  background: var(--graphite);
+  color: var(--titanium);
+  overflow: hidden;
+}
+
+#bladePicker[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+#bladePicker::backdrop {
+  background: #02070cd9;
+}
+
+#bladePicker .blade-picker-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+#bladePicker .blade-picker-head h2 {
+  margin: 0;
+  font-size: 23px;
+}
+
+#bladePicker .blade-picker-close {
+  min-height: 44px;
+  padding-inline: 13px;
+  border: 1px solid var(--line);
+}
+
+#bladePickerDeck {
+  margin: 5px 0 10px;
+  color: var(--steel);
+}
+
+#bladePicker .blade-picker-decks {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 3px;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+#bladePicker .blade-picker-decks[data-columns="5"] {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+#bladePicker .blade-picker-decks button {
+  display: grid;
+  align-content: center;
+  min-height: 44px;
+  padding: 2px 0;
+  border: 1px solid var(--line);
+  background: #243340;
+  font: 600 20px/.95 var(--display);
+  font-variant-numeric: tabular-nums;
+  touch-action: manipulation;
+}
+
+#bladePicker .blade-picker-decks small {
+  font-size: 10px;
+  margin-top: 2px;
+}
+
+#bladePicker button[data-level="42"] {
+  color: var(--amber);
+}
+
+#bladePicker .blade-picker-decks button:enabled:hover {
+  background: #354c5e;
+}
+
+#bladePicker button:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: -3px;
+}
+
+#bladePicker .blade-picker-decks button:disabled {
+  color: var(--space);
+  background: var(--amber);
+  border-color: var(--amber);
+  cursor: default;
+}

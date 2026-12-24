@@ -1,6 +1,6 @@
 # Enterprise-D measurements and original ship concepts
 
-[Download the project ZIP](https://github.com/glennmatlin/ds9-reconstruction/archive/refs/heads/study/enterprise-d.zip), extract it and open **enterprise/Study.html** in Chrome. For just the viewer, [download Study.html](https://github.com/glennmatlin/ds9-reconstruction/raw/refs/heads/study/enterprise-d/enterprise/Study.html) and open it locally. It includes the measurements, deck index and three interactive designs. You can use it offline straight from the folder.
+[Download the project ZIP](https://github.com/glennmatlin/ds9-reconstruction/archive/refs/heads/development/portable-studio.zip), extract it and open **enterprise/Study.html** in Chrome. For just the viewer, [download Study.html](https://github.com/glennmatlin/ds9-reconstruction/raw/refs/heads/development/portable-studio/enterprise/Study.html) and open it locally. It includes the measurements, deck index and three interactive designs. You can use it offline straight from the folder.
 
 ## Explore the Enterprise-D
 
@@ -9,6 +9,8 @@ I measured 75 landmarks across nine drawings. The editable [Blender guides](Ente
 1. **Measure a feature.** In *Measurements*, select the dorsal plan and choose the two nacelle aft ends. The distance is a projection in that view. Switch to the bow and check the nacelle axes separately. Selecting points in the menus works even where markers overlap.
 2. **Inspect a pick in Blender.** Open the guides in top orthographic view. Expand a collection in the Outliner and select a numbered sphere. Use Frame Selected to inspect it. The custom properties preserve the feature and the original pixel coordinates. Each frame is the parent of its markers. Moving a sheet preserves their relative positions.
 3. **Look up a room.** In *Deck index*, try “shuttle” or “36”. My notes cover all 42 decks. The hull sections share numbers 8-16. The season four writers' guide puts the gym on 11 in its set list and 12 in the deck table. I keep that assignment open. These notes don't describe a walkable interior.
+
+Use the [measurement tools](measure/README.md) to check the nine projections, test a different scale assumption or put bounds on the error from picking two endpoints. The [reference guide](../SOURCES.md) lists public links and separate reuse terms.
 
 ## Scale and conflicting dimensions
 
@@ -53,11 +55,11 @@ From the repository root, use Node and Blender 5.2 in background mode. The Blend
 
 ```sh
 shasum -a 256 -c SHA256SUMS
-node --test tests/*.test.mjs
-node enterprise/build.mjs
+node --test tests/*.test.mjs enterprise/measure/*.test.mjs
 blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P enterprise/src/guides.py -- .scratch/guides
 blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P enterprise/src/concepts.py -- .scratch/concepts
 blender -b --factory-startup --disable-autoexec enterprise/Concepts.blend --python-exit-code 1 -P enterprise/src/inspect_model.py -- .scratch/report
+node enterprise/build.mjs --models .scratch/concepts --out .scratch/Study.html
 ```
 
 The Node builder recreates the standalone viewer from the checked-in GLBs, data and viewer source. The Blender builders regenerate the scenes separately. Inspection reports can contain local object and image names. Keep them in the ignored scratch directory.

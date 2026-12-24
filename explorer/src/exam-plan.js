@@ -1,0 +1,46 @@
+import {midpoint} from './stage.js';
+
+// The stepped rim broadens at the head. Use a separate longitudinal datum.
+export const examFoot=[-9.917417704011065,5.011875144508671];
+export const examHead=[-7.344780636237898,5.251486705202312];
+export const bedCenter=midpoint(examFoot,examHead);
+export const examLength=Math.hypot(examHead[0]-examFoot[0],examHead[1]-examFoot[1]);
+export const rake=Math.atan2(examHead[1]-examFoot[1],examHead[0]-examFoot[0]);
+const c=Math.cos(rake),s=Math.sin(rake);
+export function alongBed(u,v){
+  return [bedCenter[0]+u*c-v*s,bedCenter[1]+u*s+v*c];
+}
+export const bedRim=[
+  [-9.85850235131397,4.592554913294798],[-9.151518118948825,4.6524578034682085],[-9.11224121715076,4.712360693641619],[-8.483810788381742,4.77226358381503],[-8.44453388658368,4.692393063583816],
+  [-7.9732110650069155,4.692393063583816],[-7.776826556016598,4.6524578034682085],[-7.48224979253112,4.792231213872833],[-7.3644190871369295,4.991907514450868],[-7.344780636237898,5.251486705202312],
+  [-7.403695988934993,5.531033526011561],[-7.5411651452282165,5.710742196531792],[-7.776826556016598,5.830547976878614],[-8.01248796680498,5.830547976878614],[-8.56236459197787,5.6109040462427755],
+  [-8.601641493775935,5.551001156069365],[-9.190795020746888,5.491098265895954],[-9.230071922544951,5.551001156069365],[-9.937056154910097,5.411227745664741]
+];
+
+// The cutaway shows a suspended circular frame. I fitted the overhead
+// ring inside the scenic flats and kept the open end free of posts.
+export const hoodCenter=[-8.24814937759336,5.1516485549132955];
+export const hoodRadius=1.51;
+export const screen=[
+  [-7.737549654218534,3.8737202312138734],[-7.226949930843707,4.113331791907515],[-6.83418091286307,4.632490173410405],[-6.794904011065007,5.391260115606937],[-7.069842323651453,5.910418497109827],[-7.580442047026279,6.309771098265896],[-8.24814937759336,6.509447398843931]
+];
+export const recoveryReturn=[
+  [-11.351024619640388,4.712360693641619],[-11.233193914246197,5.031842774566474],[-11.233193914246197,5.471130635838151],[-11.351024619640388,5.830547976878614],[-11.429578423236515,5.950353757225434],[-11.527770677731674,6.0701595375722555]
+];
+
+function view(name,point,target,pitch){
+  return {name,point,pitch,level:0,section:'Medical',
+    yaw:Math.atan2(point[0]-target[0],point[1]-target[1])};
+}
+export const examViews=[
+  view('Examination bay',[-11.21,4.27],bedCenter,-.203),
+  view('Biobed headwall',[-10.49,5.26],midpoint(screen[2],screen[3]),-.093),
+  view('Overhead ring',[-10.31,3.77],hoodCenter,.285),
+  view('Recovery alcove',[-14.59,4.26],[-12.26,5.57],-.171)
+];
+export const examAisles=[
+  [[-10.72,3.72],[-10.78,4.30],[-10.49,5.26],[-10.45,5.58]],
+  [[-10.78,4.30],[-11.21,4.27],[-11.93,4.23],[-14.59,4.26],[-14.90,4.30]],
+  [[-10.78,4.30],[-10.31,3.77],[-8.49,3.95],[-7.96,4.30]],
+  [[-10.78,4.30],[-7.96,4.30]]
+];

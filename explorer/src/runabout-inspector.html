@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Danube-class runabout · Exterior inspection</title>
+<style>
+*{box-sizing:border-box}
+:root{--ground:#0d1013;--panel:#171c21;--line:#31383f;--ink:#f3f1e9;--dim:#acb7c0;--accent:#e7be85;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+body{margin:0;background:var(--ground);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{width:min(96%,1700px);margin:auto;padding:19px 0 16px}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;padding:0 2px 14px;border-bottom:1px solid var(--line)}
+.eyebrow{font-size:11px;font-weight:650;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+h1{font:normal clamp(30px,4vw,44px)/1.02 "Iowan Old Style",Baskerville,Georgia,serif;letter-spacing:-.035em;margin:7px 0 5px}
+header p{margin:0;color:var(--dim);font-size:13px}
+header a{color:var(--ink);font-size:13px;text-underline-offset:5px;text-decoration-color:#78828b;white-space:nowrap}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:15px;padding-top:15px;align-items:start}
+.theater{min-width:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#151b20}
+.stage{height:clamp(420px,76dvh,820px);background:radial-gradient(ellipse at 50% 48%,#47515b 0%,#2e363f 43%,#1b2229 83%);position:relative;isolation:isolate}
+canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline:0}canvas:active{cursor:grabbing}
+.stage-head{position:absolute;inset:15px 16px auto 16px;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;pointer-events:none}
+.stage-head div{max-width:73%}.viewname{font-size:17px;font-weight:650;color:#fff;display:block;letter-spacing:.005em}
+.viewnote{display:block;font-size:12px;color:#d1d8dd;margin-top:3px}
+#fuel{font:11px var(--mono);color:#e3e8ed;letter-spacing:.06em;border:1px solid #7d899294;border-radius:4px;background:#141b206e;padding:5px 8px}
+.stage-actions{position:absolute;right:14px;bottom:14px;display:flex;gap:6px;align-items:center}
+button,select{font:inherit;color:var(--ink);border:1px solid #424a51;background:#252c33;border-radius:5px;min-height:38px;padding:7px 10px;cursor:pointer}
+button:hover{border-color:#9aa3aa;background:#2e363e}
+button:focus-visible,a:focus-visible,canvas:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+button[aria-pressed="true"]{background:var(--accent);color:#17130e;border-color:var(--accent);font-weight:640}
+.stage-actions button{font:600 17px/1 var(--mono);width:40px;min-height:40px;background:#171d23df}
+.stage-actions button:hover{background:#2f3942}.stage-actions #fullscreen{font-size:12px;width:auto;padding:0 10px}
+.status{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:11px 14px;background:#14191d;color:var(--dim);font-size:12px}
+.status b{color:#e2e4e4;font-weight:550}.status span:last-child{font-family:var(--mono);white-space:nowrap}
+aside{display:flex;flex-direction:column;gap:10px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:11px}
+.panel h2{font-size:13px;letter-spacing:.02em;margin:0 0 7px;font-weight:660;color:#dbe1e6}
+.presets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.presets button{font-size:12px;line-height:1.13;white-space:normal;text-align:left;min-height:40px;padding:6px 8px}
+.presets button span{display:block;font-size:10px;opacity:.72;margin-top:3px;font-weight:400}
+.controls{display:grid;grid-template-columns:1fr;gap:5px}.controls button{text-align:left;font-size:13px;min-height:35px}
+.controls button::after{content:"";float:right;width:9px;height:9px;border-radius:50%;border:1px solid #a2aab0;margin-top:5px}
+.controls button[aria-pressed="true"]::after{background:#302315;border-color:#302315}
+.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;font:12px var(--mono);margin:0}
+.summary div{border-left:1px solid var(--line);padding-left:8px}.summary div:first-child{border-left:0;padding-left:0}
+.summary dt{font-family:inherit;font-size:10px;letter-spacing:.04em;color:var(--dim);text-transform:uppercase}
+.summary dd{font-size:14px;margin:5px 0 0;color:var(--ink);white-space:nowrap}
+.small{font-size:11px;color:var(--dim);margin:9px 0 0}
+.manual{display:none;min-height:2rem;margin:12px;padding:15px;color:#f1c8a4;border:1px solid #b8825d;border-radius:5px}
+.theater.expanded{position:fixed;inset:0;z-index:3;border-radius:0;display:flex;flex-direction:column}
+.theater:is(:fullscreen,.expanded){display:flex;flex-direction:column;padding:0;border-radius:0}.theater:is(:fullscreen,.expanded) .stage{flex:1;height:auto;min-height:0}
+@media(max-width:1050px){.layout{grid-template-columns:minmax(0,1fr) 220px}.stage{height:clamp(390px,67dvh,720px)}.panel{padding:11px}.presets button{padding:6px}.summary{gap:4px}.summary dd{font-size:12px}}
+@media(max-width:760px){main{width:94%;padding-top:15px}header{align-items:flex-start}.layout{grid-template-columns:1fr;gap:12px;padding-top:12px}.stage{height:clamp(360px,58dvh,600px)}aside{display:grid;grid-template-columns:1fr 1fr;gap:10px}.panel:first-child{grid-column:1/-1}.presets{grid-template-columns:repeat(3,minmax(0,1fr))}.presets button{min-height:42px}.status{font-size:11px}.stage-head{inset:12px}.viewname{font-size:15px}.viewnote{font-size:11px}}
+@media(max-width:450px){header{display:block}header a{display:inline-block;margin-top:10px}.stage{height:clamp(310px,53dvh,475px)}.stage-actions{bottom:10px;right:10px}.stage-actions button{width:36px;min-height:36px}.presets{grid-template-columns:repeat(2,minmax(0,1fr))}aside{grid-template-columns:1fr}.status{flex-wrap:wrap;gap:5px}.summary dd{font-size:14px}#fuel{font-size:10px}.panel{padding:12px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main>
+ <header>
+  <div><div class="eyebrow">Deep Space Nine / Exterior model</div><h1>Danube-class runabout</h1><p>Runabout 09 · Interactive exterior</p></div>
+  <a href="Danube.blend">Editable Blender project ↗</a>
+ </header>
+ <div class="layout">
+  <section class="theater" id="theater" aria-label="Interactive runabout">
+   <div class="stage" id="stage">
+    <div class="stage-head"><div><span class="viewname" id="viewname">Bow quarter</span><span class="viewnote" id="viewnote">Bow quarter</span></div><span id="fuel">STUDIO LIGHT</span></div>
+    <div class="stage-actions"><button id="zoom-out" aria-label="Zoom out" title="Zoom out">−</button><button id="zoom-in" aria-label="Zoom in" title="Zoom in">+</button><button id="fullscreen" aria-pressed="false">Full screen</button></div>
+   </div>
+   <div id="failure" class="manual" role="alert"></div>
+   <footer class="status"><span><b>Drag</b> orbit · <b>Scroll / pinch</b> zoom · <b>Right drag / two fingers</b> pan</span><span id="distance" aria-live="off"></span></footer>
+  </section>
+  <aside>
+   <section class="panel"><h2>Camera views</h2><div class="presets" id="presets"></div></section>
+   <section class="panel"><h2>Inspection controls</h2><div class="controls">
+    <button id="turntable" aria-pressed="false">Turntable</button>
+    <button id="power" aria-pressed="false">Ship emitters</button>
+    <button id="hatch" aria-pressed="false">Open port hatch</button>
+   </div><button id="reset" style="margin-top:10px;width:100%">Reset view</button></section>
+   <section class="panel"><h2>Working envelope</h2><dl class="summary"><div><dt>Length</dt><dd id="length"></dd></div><div><dt>Beam</dt><dd id="beam"></dd></div><div><dt>Height</dt><dd id="height"></dd></div></dl><p class="small">Dimensions in metres. The exterior comes from the editable master. The cabin controls and sliding hatch motion come from the flight scene.</p></section>
+  </aside>
+ </div>
+</main>
+<script>/*APP*/</script>
+</body>
+</html>

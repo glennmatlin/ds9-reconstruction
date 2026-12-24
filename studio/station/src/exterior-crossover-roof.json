@@ -1,0 +1,17 @@
+{
+  "panels": [
+    {"center": 342, "length": 29.6, "width": 47, "strip": -14, "count": 9},
+    {"center": 374, "length": 29.8, "width": 49, "strip": -14, "count": 9},
+    {"center": 406, "length": 29.6, "width": 51, "strip": -12, "count": 10},
+    {"center": 438, "length": 29.8, "width": 53, "strip": -10, "count": 9},
+    {"center": 470, "length": 29.6, "width": 55, "strip": -12, "count": 9}
+  ],
+  "panel_bottom": 19.72,
+  "panel_top": 20.25,
+  "panel_taper": 0.55,
+  "slat_bottom": 20.18,
+  "slat_top": 20.47,
+  "slat_length": 1.25,
+  "slat_width": 7.5,
+  "slat_pitch": 2.05
+}

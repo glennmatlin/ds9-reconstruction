@@ -1,6 +1,8 @@
 # Deep Space Nine, the Danube-class runabout and Enterprise-D studies
 
-**[Download the models, studies and offline viewers (ZIP)](https://github.com/glennmatlin/ds9-reconstruction/archive/refs/heads/study/enterprise-d.zip)**
+**[Download the models, studies and offline viewers (ZIP)](https://github.com/glennmatlin/ds9-reconstruction/archive/refs/heads/development/portable-studio.zip)**
+
+**[Develop from a clean checkout](DEVELOPMENT.md)** · [DS9 handoff](START-HERE.md) · [Enterprise-D handoff](enterprise/README.md) · [Reference and reuse guide](SOURCES.md)
 
 For *The Next Generation*, open [the Enterprise-D study](enterprise/README.md). I included editable Blender measurement guides, an offline ruler, an index of 42 decks and three original ship concepts. The Enterprise-D itself is still at the measurement stage. Open `enterprise/Study.html` after extracting the ZIP.
 
@@ -35,6 +37,12 @@ Both exterior models include their textures. I checked them in Blender 5.2.2 LTS
 For a single file, open its link above and choose **Download raw file** on GitHub. On macOS or Linux, you can verify the extracted files with `shasum -a 256 -c SHA256SUMS`.
 
 The browser uses lighter geometry and includes the working interior routes and flight controls. The Blender files focus on the exterior models. Many interiors are still in progress, and some hidden details are estimates. The [docking jaw study](Docking-study.md) shows how I checked a smaller part against its outline and cross section.
+
+## Change the models and rebuild the viewers
+
+I use the [editable runabout builders](studio/danube/README.md), [station maps and castings](studio/station/README.md) and [rack, receiver and wing controls](studio/models/README.md) on separate copies of the shipped scenes. The [browser source and tests](explorer/README.md) cover the compact station, interiors, runabout and flight controls. The [export workflow](DEVELOPMENT.md#transfer-a-model-edit-to-the-browser) shows which edits transfer between the two.
+
+I also made a [separate upper core](Station-core-study.md) from three museum views. It is a shape study. The two complete station models retain their existing core.
 
 ## Build a wing and nacelle
 

@@ -6,3 +6,6 @@ enterprise/Study.html -text -diff linguist-generated=true
 *.png binary
 *.blend binary
 *.jpg binary
+explorer/src/runabout-09-surface.json -diff linguist-generated=true
+explorer/src/*-map-data.js -diff linguist-generated=true
+models/station-core.obj -diff linguist-generated=true
