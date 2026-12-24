@@ -1,5 +1,7 @@
 # Deep Space Nine reconstruction handoff
 
+For *The Next Generation*, use [the Enterprise handoff](enterprise/README.md#continue-the-enterprise-study). The station review and film decisions below apply to Deep Space Nine only.
+
 ## First session
 
 I want to continue my independent, noncommercial student reconstruction of Deep Space Nine in Blender and the offline browser viewers. Work from the files in this checkout. Start by reading this handoff, README.md and LICENSE.md. Use the project skills for [measured outlines](.claude/skills/trace-object/SKILL.md) and [Blender production](.claude/skills/blender-production/SKILL.md). Use the original specialist guides when installed. Tell me which checks you can actually run.

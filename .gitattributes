@@ -1,5 +1,8 @@
 # Preserve generated single-file viewers and packed Blender files byte for byte.
 Explore.html -text -diff linguist-generated=true
 Runabout.html -text -diff linguist-generated=true
+enterprise/Study.html -text -diff linguist-generated=true
+*.glb binary
+*.png binary
 *.blend binary
 *.jpg binary

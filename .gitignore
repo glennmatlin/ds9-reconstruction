@@ -2,6 +2,14 @@
 /.claude/settings.local.json
 /.claude/worktrees/
 /.scratch/
+/enterprise/downloads/
+/enterprise/reference-atlas/
+/enterprise/references/
+/enterprise/private/
+/enterprise/reports/
+/enterprise/*.blend
+!/enterprise/Concepts.blend
+!/enterprise/Enterprise-D-guides.blend
 /private/
 /references/
 *.blend[0-9]*
