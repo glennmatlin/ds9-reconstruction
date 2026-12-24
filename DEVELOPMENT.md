@@ -7,8 +7,8 @@ I keep the editable scenes, portable construction tools and tests together so a 
 Use Node.js 22.12 or later, npm, Chrome with WebGL 2 and Blender 5.2.2. I use Python 3.12 for the separate image tools. The first dependency installation needs network access unless the packages are already cached. None of the model builds need a private login.
 
 ```sh
-git clone --single-branch --branch development/portable-studio https://github.com/glennmatlin/ds9-reconstruction.git reconstruction-studio
-cd reconstruction-studio
+git clone --single-branch --branch development/portable-studio https://github.com/glennmatlin/star-trek-reconstruction.git
+cd star-trek-reconstruction
 shasum -a 256 -c SHA256SUMS
 node --test tests/*.test.mjs enterprise/measure/*.test.mjs
 node build.mjs

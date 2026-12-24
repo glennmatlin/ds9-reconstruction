@@ -1,6 +1,6 @@
 # Enterprise-D measurements and original ship concepts
 
-[Download the project ZIP](https://github.com/glennmatlin/ds9-reconstruction/archive/refs/heads/development/portable-studio.zip), extract it and open **enterprise/Study.html** in Chrome. For just the viewer, [download Study.html](https://github.com/glennmatlin/ds9-reconstruction/raw/refs/heads/development/portable-studio/enterprise/Study.html) and open it locally. It includes the measurements, deck index and three interactive designs. You can use it offline straight from the folder.
+[Download the project ZIP](https://github.com/glennmatlin/star-trek-reconstruction/archive/refs/heads/development/portable-studio.zip), extract it and open **enterprise/Study.html** in Chrome. For just the viewer, [download Study.html](https://github.com/glennmatlin/star-trek-reconstruction/raw/refs/heads/development/portable-studio/enterprise/Study.html) and open it locally. It includes the measurements, deck index and three interactive designs. You can use it offline straight from the folder.
 
 ## Explore the Enterprise-D
 

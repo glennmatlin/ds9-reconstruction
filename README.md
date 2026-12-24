@@ -1,6 +1,6 @@
 # Deep Space Nine, the Danube-class runabout and Enterprise-D studies
 
-**[Download the models, studies and offline viewers (ZIP)](https://github.com/glennmatlin/ds9-reconstruction/archive/refs/heads/development/portable-studio.zip)**
+**[Download the models, studies and offline viewers (ZIP)](https://github.com/glennmatlin/star-trek-reconstruction/archive/refs/heads/development/portable-studio.zip)**
 
 **[Develop from a clean checkout](DEVELOPMENT.md)** · [DS9 handoff](START-HERE.md) · [Enterprise-D handoff](enterprise/README.md) · [Reference and reuse guide](SOURCES.md)
 
