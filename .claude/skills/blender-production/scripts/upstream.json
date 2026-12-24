@@ -1,0 +1,63 @@
+{
+  "core": {
+    "repo": "EL4CTEO/blender-skills",
+    "revision": "164b01d081a3a45920402b527c0dddb4b02a3b14",
+    "root": "skills",
+    "paths": [
+      "skills",
+      "shared"
+    ],
+    "inventory": "4b5b9b1266676a34a41088e70c2d807ae99dc5eed3c1b1fc9fe1c4ccd52fcd55"
+  },
+  "scenario": {
+    "repo": "scenario-labs/skills",
+    "revision": "ba5474f9524b504f77834029e88bc6eac863325d",
+    "root": "skills/dcc/blender",
+    "paths": [
+      "skills/dcc/blender"
+    ],
+    "inventory": "1a2d870b1ef5e7f183dd61dfef84d5b48032bf5a210d8aad0bbd30bb55e44da0"
+  },
+  "measure": {
+    "repo": "TiElixir/blender-anything",
+    "revision": "4b9a32cecbe3d54fe0fb719fca93b1558abc9f58",
+    "root": "skills",
+    "paths": [
+      "skills/blender-anything",
+      "requirements.txt",
+      "examples/rebuild_example.py"
+    ],
+    "inventory": "1b71ba66b643eee2846fed91478d3e64f9a5c9df0c3e60cb79a25fffa9e5479e"
+  },
+  "project": {
+    "repo": "gokayfem/gaussian-splat-to-blender-nodes",
+    "revision": "749f0ddc2fe08920962dcb9003026a0822b35e99",
+    "root": "skills",
+    "paths": [
+      "skills/gaussian-splat-to-blender-nodes",
+      "requirements.txt",
+      "tests/test_projection.py",
+      "CREDITS.md",
+      "tests/README.md",
+      "gallery"
+    ],
+    "inventory": "ebfaeadafbf8ff0bfb0ee38f7023601f4b947eedb2b7ec2600cf79f71cdc728e"
+  },
+  "fit": {
+    "repo": "RobLe3/cc-blender-skill",
+    "revision": "a2634b588e80265e796aa53f8ab178d75105c2af",
+    "root": "plugin/skills",
+    "paths": [
+      "plugin/skills/texture-driven-mesh-fitting",
+      "plugin/skills/source-part-segmentation",
+      "plugin/skills/atlas-uv-fitting",
+      "plugin/skills/multiview-constraint-solver",
+      "plugin/skills/landmark-fit-repair",
+      "requirements.txt",
+      "plugin/skills/text-to-blender/references/mcp-backends.md",
+      "plugin/skills/text-to-blender/references/blender-version-compat.md",
+      "plugin/skills/text-to-blender/references/agent-hosts.md"
+    ],
+    "inventory": "9b4dd3eb9b66c5e484bc83eebf59fd163792b4a0f035e281269df493b0bdd584"
+  }
+}

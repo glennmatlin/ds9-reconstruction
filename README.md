@@ -34,6 +34,14 @@ For a single file, open its link above and choose **Download raw file** on GitHu
 
 The browser uses lighter geometry and includes the working interior routes and flight controls. The Blender files focus on the exterior models. Many interiors are still in progress, and some hidden details are estimates. The [docking jaw study](Docking-study.md) shows how I checked a smaller part against its outline and cross section.
 
+## Build a wing and nacelle
+
+[Follow the runabout construction study](Runabout-study.md) to import four editable shells, change the shoulder slope and rebuild both sides from the section tables.
+
+## Continue the project
+
+Start with the [project handoff](START-HERE.md) and the project skills for [Blender production](.claude/skills/blender-production/SKILL.md) and [tracing an object](.claude/skills/trace-object/SKILL.md). The tracing example runs with Node.js. For the optional library of 50 specialist guides, follow the [verified installation steps](.claude/skills/blender-production/references/specialists.md#verify-and-restore). The helper fetches five pinned public source revisions and checks the selected files. Their original licenses stay with them. Local tools and scratch files stay outside Git.
+
 ## Student project and reuse
 
 I built this independent, unofficial student project to study architectural reconstruction. It has no affiliation with or endorsement from the owners of Star Trek or Deep Space Nine. The models are my reconstructions. The reference photographs, drawings, other artists’ models, source footage, music and private production history are excluded from this download.
