@@ -2,14 +2,14 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {solids,plateRise,rampHalf,skirtAt,stationCoreOBJ} from '../src/station-core.mjs';
-import {buttress,cover,drum,neck,plating,port,ramp,shoulder,skirt,wall} from '../src/station-core-sections.mjs';
+import {arch,buttress,cone,cover,drum,joint,neck,plating,port,ramp,shoulder,skirt,wall} from '../src/station-core-sections.mjs';
 
 const named = prefix => solids.filter(s => s.name.startsWith(prefix));
 
 test('the exported core matches the section tables and part counts', () => {
   assert.equal(readFileSync(new URL('../models/station-core.obj',import.meta.url),'utf8'),stationCoreOBJ());
-  assert.deepEqual(['shoulder','drum','neck','buttress','ramp','plate','ledge','socket','cover'].map(p => named(p).length),
-    [1,1,1,10,6*(3+ramp.slats),30,24,30,30]);
+  assert.deepEqual(['shoulder','drum','neck','buttress','ramp','plate','ledge','socket','cover','cone','joint_wall','joint_roof','arch','eye'].map(p => named(p).length),
+    [1,1,1,10,6*(3+ramp.slats),30,24,30,30,1,60,joint.roof,50,50]);
   assert.equal(new Set(solids.map(s => s.name)).size,solids.length);
 });
 
@@ -39,7 +39,11 @@ test('the parts are seated on the surfaces that carry them', () => {
   assert(lowest(buttress) < skirtAt(buttress[0][0]).z);
   assert(buttress.some(([r,z]) => r < wall[1][0] && z < wall[1][1]));
   assert(shoulder[0][1] < 50);
-  // The neck passes through the drum roof with no gap around it.
+  // The neck and its cone stand in the well floor with no gap around them.
+  const floor = drum[13], rim = drum[12];
+  assert(lowest(cone) < floor[1] && cone[0][0] < floor[0] && cone[1][0] > neck[0][0]);
+  assert(rim[1]-floor[1] > 8,'the roof is open');
+  assert(arch.base+arch.tall < drum[1][1] && arch.base > drum[0][1]);
   const hole = Math.min(...drum.map(([r]) => r));
   assert(hole < neck[0][0] && lowest(neck) < drum.find(([r]) => r === hole)[1]);
   const reach = cover.radius*Math.sin(cover.pitch*Math.PI/180)-cover.socket;

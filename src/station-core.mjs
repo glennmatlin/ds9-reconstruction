@@ -1,5 +1,5 @@
 import {loft} from './loft.mjs';
-import {buttress,buttresses,cover,drum,ledge,neck,plating,port,ramp,shoulder,skirt} from './station-core-sections.mjs';
+import {arch,buttress,buttresses,cone,cover,drum,joint,ledge,neck,plating,port,ramp,shoulder,skirt} from './station-core-sections.mjs';
 
 const rad = degrees => degrees*Math.PI/180;
 const polar = (r,angle,z) => [r*Math.cos(rad(angle)),r*Math.sin(rad(angle)),z];
@@ -28,7 +28,10 @@ function revolve(name, section, {steps = 180, phase = 0, skip = () => false} = {
   return {name,vertices,triangles};
 }
 
-// Cut blind oval recesses into one conical band of the drum. Each recess owns
+// Pointed at both ends and round at the sides, as on the miniature.
+const eye = t => Math.sign(Math.cos(t))*Math.abs(Math.cos(t))**1.6;
+
+// Cut blind window recesses into one conical band of the drum. Each recess owns
 // a cell of whole columns, so its rim shares the ring's own vertices.
 function pierced(name, section, band, angles) {
   const steps = 180, columns = port.pitch*steps/360, n = section.length;
@@ -49,8 +52,8 @@ function pierced(name, section, band, angles) {
     const oval = (depth,base) => Array.from({length:port.steps},(_,i) => {
       const t = i*2*Math.PI/port.steps, z = port.height+port.tall*Math.sin(t)/slant;
       const r = low[0]+(z-low[1])*lean-depth;
-      vertices.push(polar(r,angle+port.wide*Math.cos(t)/middle*180/Math.PI,z));
-      return {index:base+i,turn:Math.atan2(port.tall*Math.sin(t),port.wide*Math.cos(t))};
+      vertices.push(polar(r,angle+port.wide*eye(t)/middle*180/Math.PI,z));
+      return {index:base+i,turn:Math.atan2(port.tall*Math.sin(t),port.wide*eye(t))};
     });
     const lip = oval(0,vertices.length), floor = oval(port.depth,vertices.length);
     const turned = loop => {
@@ -167,6 +170,37 @@ function boss(name, r, angle, z, slope, rings, steps) {
   })),flip);
 }
 
+// A thin joint laid along one straight run of a revolved section.
+function jointLine(name, angle, [r0,z0], [r1,z1]) {
+  const size = Math.hypot(r1-r0,z1-z0), out = [(z1-z0)/size,(r0-r1)/size], [x,y] = polar(1,angle,0);
+  return loft(name,[[r0,z0],[r1,z1]].map(([r,z]) => [[-1,-joint.sink],[1,-joint.sink],[1,joint.rise],[-1,joint.rise]].map(([side,up]) => {
+    const q = r+up*out[0], w = side*joint.wide/2;
+    return [q*x-w*y,q*y+w*x,z+up*out[1]];
+  })),true);
+}
+
+// Raised work on the foot band, bent round the drum. Points are metres
+// sideways and up from the foot of the arch.
+const band = (angle,u,v,up) => {
+  const [[r0,z0],[r1,z1]] = drum, z = arch.base+v, r = r0+(z-z0)*(r1-r0)/(z1-z0)+up;
+  return polar(r,angle+u/r*180/Math.PI,z);
+};
+function archway(name, angle) {
+  const {half,tall,edge,rise,steps} = arch;
+  return loft(name,Array.from({length:steps+1},(_,i) => {
+    const t = Math.PI*i/steps, c = Math.cos(t), s = Math.sin(t);
+    const [inner,outer] = [[(half-edge)*c,(tall-edge)*s],[half*c,tall*s]];
+    return [band(angle,...inner,-.5),band(angle,...outer,-.5),band(angle,...outer,rise),band(angle,...inner,rise)];
+  }),true);
+}
+function archEye(name, angle) {
+  const [wide,tall] = arch.eye, ring = (scale,up) => Array.from({length:20},(_,i) => {
+    const t = i*Math.PI/10;
+    return band(angle,scale*wide*Math.cos(t),1.25+scale*tall*Math.sign(Math.sin(t))*Math.abs(Math.sin(t))**1.5,up);
+  });
+  return loft(name,[ring(1,-.5),ring(1,.12),ring(.6,.42)]);
+}
+
 const bays = Array.from({length:buttresses.count},(_,i) => buttresses.offset+i*360/buttresses.count);
 const ports = bays.flatMap(angle => Array.from({length:port.perBay},(_,i) => angle+(i+1)*port.pitch));
 const covers = Array.from({length:360/cover.pitch},(_,i) => i*cover.pitch+ramp.offset)
@@ -176,6 +210,10 @@ export const solids = [
   revolve('shoulder',shoulder),
   pierced('drum',drum,4,ports),
   revolve('neck',neck,{steps:72}),
+  revolve('cone',cone,{steps:72}),
+  ...bays.flatMap((angle,i) => joint.wall.map((step,k) => jointLine(`joint_wall_${i}_${k}`,angle+step,drum[3],drum[6]))),
+  ...Array.from({length:joint.roof},(_,i) => jointLine('joint_roof_'+i,buttresses.offset+(i+.5)*360/joint.roof,drum[10],drum[11])),
+  ...ports.flatMap((angle,i) => [archway('arch_'+i,angle),archEye('eye_'+i,angle)]),
   ...bays.map((angle,i) => plate('buttress_'+i,buttress,angle,buttresses.width)),
   ...Array.from({length:ramp.count},(_,i) => slattedWay('ramp_'+i,ramp.offset+i*360/ramp.count)).flat(),
   ...covers.map((angle,i) => skirtPlate('plate_'+i,angle)),
