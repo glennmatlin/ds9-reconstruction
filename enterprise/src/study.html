@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'">
+<title>Enterprise-D · Drawing studies & original ship concepts</title>
+<style>/*STYLES*/</style>
+</head>
+<body>
+<header>
+  <span class="mark"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6"><ellipse cx="14" cy="13" rx="12" ry="6" transform="rotate(-26 14 13)"/><circle cx="14" cy="13" r="3" fill="currentColor"/><path d="M14 0v9m0 8v10"/></g></svg> STUDENT SHIP STUDIES</span>
+  <nav aria-label="Study">
+    <button id="drawings">Measurements</button><button id="decks">Deck index</button><button id="concepts">Ship concepts</button>
+  </nav>
+</header>
+<main>
+  <div class="head"><div><span class="tag" id="overline"></span><h1 id="title"></h1></div><select id="pick" aria-label="Choose a drawing or concept"></select></div>
+  <div id="workspace">
+    <section id="stage">
+      <div id="plot"></div>
+      <canvas id="orbit" tabindex="0" aria-label="Ship concept. Drag to turn or use arrow keys, plus and minus to zoom, and Home to reset." hidden></canvas>
+      <div id="tools" hidden><button id="angle">Three-quarter</button><button id="top">Top</button><button id="side">Side</button><button id="front">Bow</button><button id="out" aria-label="Zoom out">−</button><button id="in" aria-label="Zoom in">+</button></div>
+      <div id="caption"></div>
+    </section>
+    <aside id="info"></aside>
+  </div>
+  <section id="directory" hidden>
+    <label>Find a deck or room <input id="query" type="search" placeholder="Try shuttle, quarters or 36"></label>
+    <p id="count" aria-live="polite"></p>
+    <table><thead><tr><th>Deck</th><th>Saucer</th><th>Engineering hull</th></tr></thead><tbody></tbody></table>
+  </section>
+  <footer><span id="note"></span><span>Independent · Noncommercial · Offline</span></footer>
+</main>
+<script id="archive" type="application/json">/*DATA*/</script>
+<script>
+'use strict';
+/*ORBIT*/
+/*SCREEN*/
+</script>
+</body>
+</html>

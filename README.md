@@ -1,6 +1,8 @@
-# Deep Space Nine and the Danube-class runabout
+# Deep Space Nine, the Danube-class runabout and Enterprise-D studies
 
-**[Download both models and offline viewers (ZIP, 106 MB)](https://github.com/glennmatlin/ds9-reconstruction/archive/e76603d539becd93e5d2e4c852db9286ec62dd67.zip)**
+**[Download the models, studies and offline viewers (ZIP)](https://github.com/glennmatlin/ds9-reconstruction/archive/refs/heads/study/enterprise-d.zip)**
+
+For *The Next Generation*, open [the Enterprise-D study](enterprise/README.md). I included editable Blender measurement guides, an offline ruler, an index of 42 decks and three original ship concepts. The Enterprise-D itself is still at the measurement stage. Open `enterprise/Study.html` after extracting the ZIP.
 
 Unzip the download and double-click **Explore.html**. You can orbit the station, walk the Promenade, take the pilot seat and fly a runabout. I tested both viewers offline in Chrome. They use WebGL 2 and run directly from the extracted folder.
 
