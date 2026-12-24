@@ -1,0 +1,23 @@
+{
+  "name": "station-explorer",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "lint": "eslint src tests qa/*.cjs qa/*.mjs *.mjs",
+    "build": "node build.mjs",
+    "check": "npm run lint && npm test && npm run build"
+  },
+  "dependencies": {
+    "@fontsource/barlow-condensed": "5.2.6",
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "9.39.1",
+    "esbuild": "0.25.12",
+    "eslint": "9.39.1",
+    "globals": "16.5.0",
+    "playwright": "1.56.1"
+  }
+}
