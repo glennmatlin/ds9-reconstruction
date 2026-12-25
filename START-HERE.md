@@ -17,7 +17,7 @@ Show me the docking ring from below, the pylon shoulders and the runabout from t
 - **Station exterior, 1A.** I accepted Station 111. Station 118 is the later candidate in `Station.blend` and the explorer. The earlier fallback and its matched comparison are outside this download. I saw a modest gain from a separate longer docking receiver, but it failed dimensional checks. Keep it separate. I still need to decide whether 118 replaces 111.
 - **Runabout, 1B.** I liked the revised Runabout 09 exterior. Check `Danube.blend` and `Runabout.html` as a reusable pair. Keep the recessed foredeck, glazing, roof slopes, faceted wing supports and nacelle detail. Confirm the exterior review separately from approval of the film.
 - **Opening, 1B.** Prepare a plan for the opening after the model review. Wait for me to resume film production. The scenes are exterior assets. The [portable production tools](production/README.md) support camera, timeline, effects and continuity work. The editable film, source transfer, sound, titles, camera tracks and production settings remain separate. Rebuild the viewers explicitly after a scene change.
-- **Interiors.** After I accept the finished opening, the first walkthrough runs from the Promenade through the bar to the upper gallery. Broader interior development comes later.
+- **Interiors.** My main goal is a station I can walk through and use in the browser, with the same layout as the Blender model. This comes before the opening. The rooms are being fitted to the measured hull first. Then the first finished walkthrough runs from the Promenade through the bar to the upper gallery, followed by the other places seen on television.
 
 ## How I review changes
 
