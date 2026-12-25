@@ -55,6 +55,26 @@ On the fourth photograph, 40 points miss by 1.4 pixels on average at 2000 pixels
 
 [The model builders' guide](studio/models/README.md#station-lower-core) has the commands. The browser viewer doesn't include this change yet.
 
+## Habitat ring
+
+Station 118's habitat ring is 41.4 m thick over its bare plates, and its lower edge hangs too low against the core. I measured five photographs of the miniature and kept a sixth out of the fit. Four separate readings then gave 36.3 to 37.9 m. One of the photographs is an openly licensed museum view. The rest are copyrighted studio pictures, so I don't include or link them.
+
+| Part | Supplied, m | Changed, m |
+| --- | --- | --- |
+| Thickness over bare plates | 41.4 | 35.5 |
+| Thickness over the armor | 42.6 | 36.7 |
+| Underside height | 14.3 | 20.2 |
+| Foot of the outer face, radius and height | 289.6 at 25.0 | 285.6 at 26.8 |
+| Lower edge of the inner bevel, radius | 244.6 | 238.0 |
+
+The deck, bays, upper sails and core links stay where they were. The lower sails and lifeboat wells rise 5.9 m with the underside. The castings under the arms get taller to reach them.
+
+- The change may be up to about 1 m too much, which is inside the measuring error.
+- I kept the height of the deck. The whole ring could sit about 3 m lower, and the photographs don't settle it.
+- The outer face leans in less than on the miniature.
+
+[The model builders' guide](studio/models/README.md#station-habitat-ring) has the commands. The browser viewer doesn't include this change yet.
+
 ## Try it
 
 Import [the core model](models/station-core.obj) as Wavefront OBJ with Z up, Y forward and splitting by object enabled. It uses the same origin and metres as the station.

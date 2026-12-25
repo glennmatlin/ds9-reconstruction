@@ -22,7 +22,7 @@ I open `explorer/output/Explore.html` and `explorer/output/Runabout.html` for re
 
 | I want to work on | Starting point | What the builder needs |
 | --- | --- | --- |
-| Station 118 | [Pylons, receiver and lower core](studio/models/README.md), [casting profiles and surface fields](studio/station/README.md) | The editable station supplies carrier surfaces, topology and material graphs. Six casting families, nine finish maps, rack geometry, a receiver field and the lower core have local rebuilds. |
+| Station 118 | [Pylons, receiver, lower core and habitat ring](studio/models/README.md), [casting profiles and surface fields](studio/station/README.md) | The editable station supplies carrier surfaces, topology and material graphs. Six casting families, nine finish maps, rack geometry, a receiver field and the lower core have local rebuilds. |
 | Runabout 09 | [Body, glazing, nacelles and wing details](studio/danube/README.md), [structural wings](studio/models/README.md#danube-swept-wing-supports) | The editable ship supplies the hierarchy, shaders, cabin, hatch and retained parts. The main rebuild generates 163 mesh objects. The wing command handles both supports and their landing plates. |
 | Browser | [Explorer source](explorer/README.md) | The compact station is a separate procedural model. The flight scene combines a Blender exterior with interactive cabin controls and a moving door. |
 | Geometry studies | [Core](Station-core-study.md), [jaws](Docking-study.md), [wing sections](Runabout-study.md) | These independent studies leave the complete ship and station unchanged. |

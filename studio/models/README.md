@@ -51,6 +51,18 @@ blender -b --factory-startup --disable-autoexec Station.blend \
 
 Open the saved file with the same script and no output to repeat the checks. They cover closed parts, 27 joints between the main parts and columns, and the seating of 1284 small pieces. Start again from `Station.blend` after changing a table, because the command refuses a file that already has the new lower core. [The core study](../../Station-core-study.md#lower-core) gives the measurements and their errors.
 
+## Station habitat ring
+
+The [section tables](habitat_ring_sections.py) pair each supplied height or radius with its new value in metres. [The command](raise_habitat_ring.py) moves existing points only, so every object, material and part count stays the same. It raises the underside, lower sails and lifeboat wells, extends the arm ends that used to be hidden inside the ring, and carries the painted window lights with the wall.
+
+```sh
+blender -b --factory-startup --disable-autoexec Station.blend \
+  --python-exit-code 4 --python studio/models/raise_habitat_ring.py -- \
+  --output studio/output/Station-habitat-ring.blend
+```
+
+It also accepts a file that already has the new lower core. Open the saved file with the same script and no output to repeat the checks: the height of the underside, and that the core links, castings, saddles and wells still meet the hull. The command refuses a ring that is already raised. [The core study](../../Station-core-study.md#habitat-ring) gives the measurements and their errors.
+
 ## Danube swept wing supports
 
 The [wing section table](../danube/danube_folds.py) defines lateral position, upper and underside height and fore and aft extent in ship metres. The rounded edges join the entire sweep from the wings' load-bearing roots through the elbow to the engine rails. [The wing builder](../danube/rebuild_wings.py) regenerates every vertex of both 640-vertex supports and the combined 140-vertex landing plates on the shipped full model.
