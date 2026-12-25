@@ -39,6 +39,18 @@ blender -b --factory-startup --disable-autoexec studio/output/Station-edited.ble
 
 Run the builder on this edit with the default parameters and a fresh output name to restore the original geometry and receiver pixels.
 
+## Station lower core
+
+The [section tables](lower_core_sections.py) hold the steps, stage, drum, neck, saucer, columns and window positions as radius and height in metres. [The solid builder](lower_core_solids.py) turns them into 15 new objects. [The rebuild command](rebuild_lower_core.py) moves the supplied columns, louvre panels and probe to their measured places, and hides the parts it replaces.
+
+```sh
+blender -b --factory-startup --disable-autoexec Station.blend \
+  --python-exit-code 4 --python studio/models/rebuild_lower_core.py -- \
+  --output studio/output/Station-lower-core.blend
+```
+
+Open the saved file with the same script and no output to repeat the checks. They cover closed parts, 27 joints between the main parts and columns, and the seating of 1284 small pieces. Start again from `Station.blend` after changing a table, because the command refuses a file that already has the new lower core. [The core study](../../Station-core-study.md#lower-core) gives the measurements and their errors.
+
 ## Danube swept wing supports
 
 The [wing section table](../danube/danube_folds.py) defines lateral position, upper and underside height and fore and aft extent in ship metres. The rounded edges join the entire sweep from the wings' load-bearing roots through the elbow to the engine rails. [The wing builder](../danube/rebuild_wings.py) regenerates every vertex of both 640-vertex supports and the combined 140-vertex landing plates on the shipped full model.

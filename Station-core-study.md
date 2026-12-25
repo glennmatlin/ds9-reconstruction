@@ -31,6 +31,30 @@ On the oblique view the skirt foot, drum foot and drum top miss by 1.2 m at the 
 - The ports are recesses 1.3 m deep with a closed back. They have no glazing or light yet.
 - The model includes the plain column under the operations tower, but not the tower itself. The photographs put the tower's wide disc near 129 m, about 5 m higher than on my station model.
 
+## Lower core
+
+Below the mantle, Station 118 has narrow window rings, two short drums and a thick rounded saucer. The miniature has four rounded steps, a smaller stage with an open well, one collar and cone on a wide hub, and a thinner saucer with separate riveted rim plates. I rebuilt these as an edit to a copy of [Station.blend](Station.blend).
+
+I measured three studio photographs of the miniature and kept a fourth out of the fit. They are copyrighted, so I use only the measurements and don't include or link the pictures. I placed the ribs on the saucer top by eye from a production photograph, on the same terms.
+
+| Edge | Radius, m | Height, m |
+| --- | --- | --- |
+| Band foot | 88.6 | -29.6 |
+| Last window line | 64.2 | -47.1 |
+| Well opening | 29.5 | -66.0 |
+| Collar foot | 26.2 | -79.6 |
+| Cone foot | 14.5 | -89.1 |
+| Rim plate foot | 72.3 | -127.6 |
+| Probe tip | 0 | -193.4 |
+
+On the fourth photograph, 40 points miss by 1.4 pixels on average at 2000 pixels wide, and by 5.9 at worst. The band is the weakest fit.
+
+- The whole lower core could sit about 1.5 m higher or lower. Single sizes are good to about 0.3 to 1 m.
+- The steps may be up to 2 m too wide on one side. The miniature's saucer also looks slightly tilted, and mine is level.
+- I read the windows on one third of the model and repeated them. The window spacing on the ring above the recess is my assumption.
+
+[The model builders' guide](studio/models/README.md#station-lower-core) has the commands. The browser viewer doesn't include this change yet.
+
 ## Try it
 
 Import [the core model](models/station-core.obj) as Wavefront OBJ with Z up, Y forward and splitting by object enabled. It uses the same origin and metres as the station.
